@@ -1,5 +1,12 @@
 #!/bin/sh
-uci -q set luci.themes.Maofan=/luci-static/maofan
-uci commit luci
-# Installation registers the theme. Activation is explicit, preserving the current choice.
+
+if [ "$PKG_UPGRADE" != 1 ]; then
+	uci get luci.themes.Maofan >/dev/null 2>&1 || \
+	uci batch <<-EOF
+		set luci.themes.Maofan=/luci-static/maofan
+		set luci.main.mediaurlbase=/luci-static/maofan
+		commit luci
+	EOF
+fi
+
 exit 0
